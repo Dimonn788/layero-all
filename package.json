@@ -1,0 +1,19 @@
+{
+  "name": "layero-all",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Быстрый редиректор со счётчиком переходов для all.layero.app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}

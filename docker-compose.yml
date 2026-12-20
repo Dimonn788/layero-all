@@ -1,0 +1,17 @@
+services:
+  layero-all:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Наружу не светим: снаружи только nginx с HTTPS
+      - "127.0.0.1:3000:3000"
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      DB_FILE: /app/data/layero.db
+    volumes:
+      # Именованный том, чтобы не было проблем с правами на bind-mount
+      - layero-data:/app/data
+
+volumes:
+  layero-data:
